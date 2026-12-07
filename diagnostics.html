@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: https://tr.rbxcdn.com; connect-src 'self' https://clientsettingscdn.roblox.com https://setup.rbxcdn.com https://www.roblox.com https://play.roblox.com https://apis.roblox.com https://gamejoin.roblox.com https://127.0.0.1:4433 https://localhost:4433; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potassium · Diagnostics</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="diagnostics.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#/home"><span class="sym">K</span><span class="name">Potassium</span><span class="tag">Diagnostics</span></a>
+  <nav><a href="index.html#/home">← Back to Play</a></nav>
+</header>
+<main>
+  <h1>Can this PC run Roblox Web Play?</h1>
+  <p class="muted">Checks this browser against what Roblox's web engine (WebClientApp) actually uses, read from Roblox's own loader: WebGPU with BC/ETC2 textures, a 2&nbsp;GiB shared WebAssembly memory, threads, WebTransport and AudioWorklet. Then it checks the network route to Roblox. Nothing is sent anywhere except the test requests to Roblox's servers; no account is used.</p>
+  <div class="actions">
+    <button id="run" class="btn primary">Run diagnostics</button>
+    <button id="export" class="btn" disabled>Save report (JSON)</button>
+    <button id="speed" class="btn">Engine download test (~100 MB)</button>
+  </div>
+  <div id="verdict"></div>
+  <div id="sections"></div>
+</main>
+<footer class="foot">This page runs cross-origin isolated (COOP + COEP), the same condition as Roblox's Web Play page, so shared-memory results are real.</footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: https://tr.rbxcdn.com; connect-src 'self' https://clientsettingscdn.roblox.com https://setup.rbxcdn.com https://www.roblox.com https://play.roblox.com https://apis.roblox.com https://gamejoin.roblox.com https://127.0.0.1:4433 https://localhost:4433; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potassium · Session measurements</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="session.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#/home"><span class="sym">K</span><span class="name">Potassium</span><span class="tag">Sessions</span></a>
+  <nav><a href="index.html#/home">← Back to Play</a></nav>
+</header>
+<main>
+  <h1>Measure a Web Play session</h1>
+  <p class="muted">Potassium cannot see inside Roblox's tab. Chrome can write the play page's console to a file, and this page reads Roblox's own timing lines from it: launch phases, heartbeat stalls, engine tick times, memory, disconnects. The file is read in this browser and is never uploaded. Keystroke lines and everything else in the log are ignored.</p>
+  <ol class="muted small">
+    <li>Close Chrome, then start it with logging: <code>chrome.exe --enable-logging --v=0</code> (Windows: add it to a copy of the Chrome shortcut).</li>
+    <li>Play through Potassium as usual. Each launch in the log becomes one row, so repeated launches compare directly.</li>
+    <li>Choose <code>chrome_debug.log</code> from Chrome's user data folder (Windows: <code>%LOCALAPPDATA%\Google\Chrome\User Data</code>).</li>
+  </ol>
+  <div class="actions">
+    <input id="file" type="file" accept=".log,.txt" aria-label="chrome_debug.log">
+    <button id="save" class="btn" disabled>Save results (JSON)</button>
+  </div>
+  <div id="out"></div>
+</main>
+</body>
+</html>
