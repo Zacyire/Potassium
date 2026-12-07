@@ -5,6 +5,7 @@ self.onmessage = async (e) => {
   const m = e.data;
   if (m.kind === "pingpong") {
     const a = new Int32Array(m.sab); // [0]: main writes odd, worker writes even
+    postMessage({ kind: "started" });
     for (let i = 0; i < m.rounds; i++) {
       if (Atomics.wait(a, 0, 2 * i, 2000) === "timed-out") { postMessage({ kind: "pingpong", ok: false, at: i }); return; }
       Atomics.store(a, 0, 2 * i + 2);

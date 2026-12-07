@@ -154,11 +154,11 @@ function wasmFeatureChecks() {
 const JSPI_MODULE = [0,97,115,109,1,0,0,0, 1,5,1,96,0,1,127, 2,11,1,3,101,110,118,3,103,101,116,0,0,
   3,2,1,0, 7,7,1,3,114,117,110,0,1, 10,6,1,4,0,16,0,11]; // (import "env" "get") (export "run") = call 0
 
-function inWorker(msg, timeoutMs) {
+function inWorker(msg, timeoutMs, onStart) {
   return new Promise((resolve) => {
     const w = new Worker("diag-worker.js");
     const t = setTimeout(() => { w.terminate(); resolve({ error: "worker did not answer" }); }, timeoutMs);
-    w.onmessage = (e) => { clearTimeout(t); w.terminate(); resolve(e.data); };
+    w.onmessage = (e) => { if (e.data?.kind === "started") { onStart?.(); return; } clearTimeout(t); w.terminate(); resolve(e.data); };
     w.onerror = (e) => { clearTimeout(t); w.terminate(); resolve({ error: e.message || "worker failed to start" }); };
     w.postMessage(msg);
   });
@@ -181,8 +181,10 @@ async function runtimeChecks() {
   // 2. pthread-style blocking: a worker Atomics.wait()s on shared memory.
   if (typeof SharedArrayBuffer === "function" && self.crossOriginIsolated) {
     const sab = new SharedArrayBuffer(4), a = new Int32Array(sab), rounds = 2000;
-    const done = inWorker({ kind: "pingpong", sab, rounds }, 8000);
-    await new Promise((r) => setTimeout(r, 100));
+    let started;
+    const ready = new Promise((r) => { started = r; setTimeout(r, 5000); });
+    const done = inWorker({ kind: "pingpong", sab, rounds }, 12000, () => started());
+    await ready; // the worker may start late (first load through coi-sw.js); never busy-wait before it runs
     const t = performance.now(), deadline = t + 4000;
     let i = 0;
     for (; i < rounds; i++) {
